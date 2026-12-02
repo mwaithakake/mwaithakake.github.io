@@ -270,9 +270,7 @@ nav a:hover,
    6. PROJECT CARDS
 ========================= */
 
-.projects {
-  background-color: var(--cream);
-}
+.projects { background-color: #F0E9DF; }
 
 .project-grid {
   display: grid;
