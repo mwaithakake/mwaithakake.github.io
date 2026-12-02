@@ -69,8 +69,37 @@ nav a:hover,
 ========================= */
 
 .hero {
-  padding: 120px 12% 130px;
-  max-width: 1150px;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: center;
+  gap: 65px;
+
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 8% 85px;
+}
+
+.profile-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--burgundy);
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1050px;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -83,10 +112,10 @@ nav a:hover,
 }
 
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 500;
   line-height: 1.25;
-  max-width: 750px;
+  max-width: 950px;
   margin-bottom: 20px;
 }
 
@@ -98,19 +127,40 @@ nav a:hover,
   margin-bottom: 35px;
 }
 
-.primary-link {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-link,
+.secondary-link {
   display: inline-block;
-  background-color: var(--burgundy);
-  color: white;
   padding: 13px 24px;
   border-radius: 4px;
   font-family: Arial, sans-serif;
   font-size: 0.9rem;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
+}
+
+.primary-link {
+  background-color: var(--burgundy);
+  color: white;
 }
 
 .primary-link:hover {
   background-color: var(--dark);
+}
+
+.secondary-link {
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+}
+
+.secondary-link:hover {
+  background-color: var(--burgundy);
+  color: white;
 }
 
 /* =========================
@@ -118,34 +168,110 @@ nav a:hover,
 ========================= */
 
 .section {
-  padding: 90px 12%;
+  width: 100%;
+  padding: 90px 8%;
 }
 
 .section-heading {
   margin-bottom: 40px;
 }
 
-.section-heading h2,
-.about h2,
-.contact h2 {
+.section-heading h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: normal;
   line-height: 1.2;
   margin-bottom: 15px;
 }
 
-.section-heading > p:last-child,
-.contact > p:last-of-type {
+.section-heading > p:last-child {
   color: var(--muted);
   font-family: Arial, sans-serif;
 }
 
 /* =========================
-   5. PROJECT CARDS
+   5. ABOUT SECTION
+========================= */
+
+.about {
+  background-color: #F0E9DF;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: center;
+  gap: 55px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.about-text {
+  min-width: 0;
+}
+
+.about-text .section-heading {
+  margin-bottom: 25px;
+}
+
+.about-text .section-heading h2 {
+  max-width: 600px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.93rem;
+  margin-bottom: 18px;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px 20px;
+  min-height: 175px;
+  transition: transform 0.2s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+}
+
+.about-card-number {
+  display: block;
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.about-card h3 {
+  font-size: 1.15rem;
+  font-weight: normal;
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   6. PROJECT CARDS
 ========================= */
 
 .projects {
-  background-color: #F0E9DF;
+  background-color: var(--cream);
 }
 
 .project-grid {
@@ -200,26 +326,6 @@ nav a:hover,
 }
 
 /* =========================
-   6. ABOUT SECTION
-========================= */
-
-.about {
-  max-width: 1050px;
-}
-
-.about h2 {
-  max-width: 650px;
-  margin-bottom: 25px;
-}
-
-.about > p:not(.eyebrow) {
-  max-width: 700px;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  margin-bottom: 18px;
-}
-
-/* =========================
    7. CONTACT SECTION
 ========================= */
 
@@ -228,7 +334,14 @@ nav a:hover,
 }
 
 .contact h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: normal;
   margin-bottom: 15px;
+}
+
+.contact > p:last-of-type {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
 }
 
 .contact-links {
@@ -259,6 +372,13 @@ footer {
    9. MOBILE RESPONSIVENESS
 ========================= */
 
+@media (max-width: 850px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
 @media (max-width: 700px) {
   .site-header {
     padding: 20px 6%;
@@ -270,11 +390,30 @@ footer {
   }
 
   .hero {
-    padding: 85px 7% 95px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 40px 7% 70px;
+  }
+
+  .profile-photo {
+    width: 170px;
+    height: 170px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
   }
 
   .section {
     padding: 70px 7%;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-card {
+    padding: 18px 15px;
   }
 
   .project-grid {
@@ -291,91 +430,8 @@ footer {
   }
 }
 
-
-
-
-/* HERO LAYOUT */
-
-.hero {
-  display: grid !important;
-  grid-template-columns: 260px minmax(0, 1fr) !important;
-  align-items: center !important;
-  gap: 65px !important;
-
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 40px 8% 85px !important;
-}
-
-/* PROFILE PHOTO */
-
-.profile-photo {
-  width: 260px !important;
-  height: 260px !important;
-  border-radius: 50% !important;
-  overflow: hidden !important;
-  border: 3px solid var(--burgundy) !important;
-  flex: none !important;
-}
-
-.profile-photo img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  transform: none !important;
-}
-
-/* HERO TEXT */
-
-.hero-content {
-  width: 100% !important;
-  max-width: 1050px !important;
-  min-width: 0 !important;
-}
-
-.hero h1 {
-  max-width: 950px !important;
-}
-
-/* TWO HERO BUTTONS */
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 30px;
-}
-
-.secondary-link {
-  display: inline-block;
-  padding: 13px 24px;
-  border: 1px solid var(--burgundy);
-  border-radius: 4px;
-  color: var(--burgundy);
-  font-family: Arial, sans-serif;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-}
-
-.secondary-link:hover {
-  background-color: var(--burgundy);
-  color: white;
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-  .hero {
-    grid-template-columns: 1fr !important;
-    gap: 25px !important;
-    padding: 40px 7% 70px !important;
-  }
-
-  .profile-photo {
-    width: 170px !important;
-    height: 170px !important;
+@media (max-width: 420px) {
+  .about-cards {
+    grid-template-columns: 1fr;
   }
 }
