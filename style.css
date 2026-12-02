@@ -293,17 +293,19 @@ footer {
 
 
 
-/* HERO PROFILE PHOTO */
+/* FIXED HERO PHOTO LAYOUT */
 
 .hero {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 35px;
 }
 
 .profile-photo {
-  width: 105px;
-  height: 105px;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
   flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
@@ -311,20 +313,28 @@ footer {
 }
 
 .profile-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  transform: scale(1.8);
-  transform-origin: center 25%;
+  object-position: center 20%;
+  transform: scale(1.6);
 }
 
-/* MOBILE LAYOUT */
+.hero-content {
+  flex: 1;
+  min-width: 0;
+}
 
 @media (max-width: 700px) {
   .hero {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    gap: 25px;
+  }
+
+  .profile-photo {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
   }
 }
