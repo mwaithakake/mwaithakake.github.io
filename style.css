@@ -307,7 +307,7 @@ footer {
   height: 180px !important;
   min-width: 180px !important;
   flex: 0 0 180px !important;
-  border-radius: 30% !important;
+  border-radius: 50% !important;
   overflow: hidden !important;
   border: 3px solid var(--burgundy);
 }
