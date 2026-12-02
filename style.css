@@ -332,10 +332,10 @@ footer {
   }
 
   .profile-photo {
-    width: 110px !important;
-    height: 110px !important;
-    min-width: 110px !important;
-    flex-basis: 110px !important;
+    width: 150px !important;
+    height: 150px !important;
+    min-width: 150px !important;
+    flex-basis: 150px !important;
   }
 }
 
