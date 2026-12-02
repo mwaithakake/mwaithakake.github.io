@@ -293,74 +293,89 @@ footer {
 
 
 
-/* HERO SECTION - LAYOUT AND SPACING */
+
+/* HERO LAYOUT */
 
 .hero {
-  display: flex !important;
-  flex-direction: row !important;
+  display: grid !important;
+  grid-template-columns: 260px minmax(0, 1fr) !important;
   align-items: center !important;
-  gap: 70px !important;
+  gap: 65px !important;
 
   width: 100% !important;
-  max-width: 1500px !important;
-  margin: 0 auto !important;
-
-  padding: 65px 8% 90px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 40px 8% 85px !important;
 }
 
 /* PROFILE PHOTO */
 
 .profile-photo {
-  width: 250px !important;
-  height: 250px !important;
-  min-width: 250px !important;
-  flex: 0 0 240px !important;
-
+  width: 260px !important;
+  height: 260px !important;
   border-radius: 50% !important;
   overflow: hidden !important;
   border: 3px solid var(--burgundy) !important;
+  flex: none !important;
 }
-
-/* FACE-FOCUSED IMAGE CROP */
 
 .profile-photo img {
   display: block !important;
-  width: 80% !important;
-  height: 80% !important;
-
+  width: 100% !important;
+  height: 100% !important;
   object-fit: cover !important;
-  object-position: center 20% !important;
-
-  transform: scale(2) !important;
-  transform-origin: center 20% !important;
+  object-position: center !important;
+  transform: none !important;
 }
 
-/* INTRODUCTION */
+/* HERO TEXT */
 
 .hero-content {
-  flex: 1 !important;
+  width: 100% !important;
+  max-width: 1050px !important;
   min-width: 0 !important;
-  max-width: 950px !important;
 }
 
 .hero h1 {
-  max-width: 900px !important;
+  max-width: 950px !important;
+}
+
+/* TWO HERO BUTTONS */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.secondary-link {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid var(--burgundy);
+  border-radius: 4px;
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.secondary-link:hover {
+  background-color: var(--burgundy);
+  color: white;
 }
 
 /* MOBILE */
 
 @media (max-width: 700px) {
   .hero {
-    flex-direction: column !important;
-    align-items: flex-start !important;
+    grid-template-columns: 1fr !important;
     gap: 25px !important;
-    padding: 55px 7% 75px !important;
+    padding: 40px 7% 70px !important;
   }
 
   .profile-photo {
-    width: 130px !important;
-    height: 130px !important;
-    min-width: 130px !important;
-    flex-basis: 130px !important;
+    width: 170px !important;
+    height: 170px !important;
   }
 }
