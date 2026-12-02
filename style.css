@@ -1,0 +1,292 @@
+
+/* =========================
+   1. COLOURS & GLOBAL STYLES
+========================= */
+
+:root {
+  --cream: #F7F2EA;
+  --burgundy: #793E4B;
+  --dark: #35272A;
+  --muted: #655B57;
+  --card: #E8DED3;
+  --border: #D9C9C2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================
+   2. HEADER & NAVIGATION
+========================= */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: var(--burgundy);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+nav a:hover,
+.contact-links a:hover {
+  color: var(--burgundy);
+}
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+.hero {
+  padding: 120px 12% 130px;
+  max-width: 1150px;
+}
+
+.eyebrow {
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.12;
+  max-width: 850px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.hero-text {
+  max-width: 620px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  margin-bottom: 35px;
+}
+
+.primary-link {
+  display: inline-block;
+  background-color: var(--burgundy);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.primary-link:hover {
+  background-color: var(--dark);
+}
+
+/* =========================
+   4. SHARED SECTION STYLES
+========================= */
+
+.section {
+  padding: 90px 12%;
+}
+
+.section-heading {
+  margin-bottom: 40px;
+}
+
+.section-heading h2,
+.about h2,
+.contact h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.section-heading > p:last-child,
+.contact > p:last-of-type {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   5. PROJECT CARDS
+========================= */
+
+.projects {
+  background-color: #F0E9DF;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background-color: var(--card);
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-number {
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.project-card h3 {
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.project-card > p:not(.project-number) {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+.project-card a {
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.project-card a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   6. ABOUT SECTION
+========================= */
+
+.about {
+  max-width: 1050px;
+}
+
+.about h2 {
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.about > p:not(.eyebrow) {
+  max-width: 700px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  margin-bottom: 18px;
+}
+
+/* =========================
+   7. CONTACT SECTION
+========================= */
+
+.contact {
+  background-color: #F0E9DF;
+}
+
+.contact h2 {
+  margin-bottom: 15px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 25px;
+  margin-top: 30px;
+  color: var(--burgundy);
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+/* =========================
+   8. FOOTER
+========================= */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 8%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   9. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 20px 6%;
+  }
+
+  nav {
+    gap: 14px;
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    padding: 85px 7% 95px;
+  }
+
+  .section {
+    padding: 70px 7%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 27px;
+  }
+
+  footer {
+    flex-direction: column;
+    padding: 25px 7%;
+  }
+}
