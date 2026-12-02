@@ -314,8 +314,8 @@ footer {
 
 .profile-photo img {
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
+  width: 150% !important;
+  height: 150% !important;
   object-fit: cover !important;
   object-position: center 20% !important;
   transform: scale(2) !important;
