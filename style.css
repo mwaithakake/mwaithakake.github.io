@@ -325,8 +325,61 @@ nav a:hover,
   text-decoration: underline;
 }
 
+
 /* =========================
-   7. CONTACT SECTION
+   7. SKILLS & TOOLS
+========================= */
+
+.skills {
+  background-color: var(--cream);
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skills-column h3 {
+  font-size: 1.35rem;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.skills-list {
+  list-style: none;
+}
+
+.skills-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.93rem;
+}
+
+.skills-note {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  margin-top: 25px;
+  max-width: 650px;
+}
+
+/* Responsive skills layout */
+
+@media (max-width: 700px) {
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+
+/* =========================
+   8. CONTACT SECTION
 ========================= */
 
 .contact {
