@@ -410,6 +410,15 @@ nav a:hover,
   margin-bottom: 4px;
 }
 
+.education-item h4 a {
+  color: var(--dark);
+  transition: color 0.2s ease;
+}
+
+.education-item h4 a:hover {
+  color: var(--burgundy);
+}
+
 .education-program {
   color: var(--muted);
   font-family: Arial, sans-serif;
