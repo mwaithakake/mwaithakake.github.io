@@ -327,9 +327,10 @@ nav a:hover,
 /* =========================
    7. SKILLS & TOOLS
 ========================= */
-
 .skills {
   background-color: var(--cream);
+  padding-top: 60px;
+  padding-bottom: 60px;
 }
 
 .skills-layout {
