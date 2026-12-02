@@ -382,7 +382,7 @@ nav a:hover,
 ========================= */
 
 .education {
-  background-color: #F0E9DF;
+  background-color: var(--cream);
 }
 
 .education-layout {
